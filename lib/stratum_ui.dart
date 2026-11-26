@@ -1,5 +1,30 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+/// Librería de componentes UI Stratum UI para Flutter.
+///
+/// Provee componentes personalizables y accesibles construidos con Clean
+/// Architecture, principios SOLID y patrones de diseño componibles.
+library;
+
+export 'src/components/buttons/buttons.dart'
+    show
+        BaseButtonStyleStrategy,
+        ButtonStyleContext,
+        ButtonStyleStrategy,
+        DestructiveButtonStrategy,
+        GhostButtonStrategy,
+        OutlineButtonStrategy,
+        PrimaryButtonStrategy,
+        SecondaryButtonStrategy,
+        StratumButton,
+        StratumButtonStyle,
+        StratumButtonVariant;
+export 'src/core/core.dart'
+    show
+        StratumColors,
+        StratumRadius,
+        StratumSize,
+        StratumSpacing,
+        StratumStatus,
+        StratumStyleResolver,
+        StratumTheme,
+        StratumThemeData,
+        StratumTypography;
