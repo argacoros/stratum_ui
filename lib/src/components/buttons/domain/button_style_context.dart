@@ -6,7 +6,7 @@ import '../../../core/theme/stratum_theme_data.dart';
 /// Especificación de entrada enviada a una `ButtonStyleStrategy` para calcular
 /// el estilo de un botón.
 @immutable
-class ButtonStyleContext {
+class  ButtonStyleContext {
   /// Crea un contexto de resolución de estilo para un botón.
   const ButtonStyleContext({
     required this.theme,

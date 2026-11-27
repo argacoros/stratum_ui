@@ -28,3 +28,13 @@ export 'src/core/core.dart'
         StratumTheme,
         StratumThemeData,
         StratumTypography;
+export 'src/components/dialogs/dialogs.dart'
+    show
+    BaseDialogStyleStrategy,
+    CancelableDialogStrategy,
+    CenterDialogStrategy,
+    DialogStyleContext,
+    DialogStyleStrategy,
+    StratumDialog,
+    StratumDialogStyle,
+    StratumDialogVariant;
