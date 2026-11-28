@@ -24,6 +24,43 @@ import 'widgets/button_content.dart';
 /// [ButtonStyleStrategy] personalizada en [styleStrategy] para extender estilos
 /// sin modificar este widget.
 class StratumButton extends StatelessWidget {
+  /// Texto mostrado dentro del botón.
+  final String label;
+
+  /// Callback ejecutado al presionar el botón.
+  ///
+  /// Cuando es `null`, el botón entra en estado deshabilitado visual e
+  /// interactivamente.
+  final VoidCallback? onPressed;
+
+  /// Variante visual usada cuando no se proporciona [styleStrategy].
+  final StratumButtonVariant variant;
+
+  /// Tamaño que controla el padding, la altura mínima y la tipografía base.
+  final StratumSize size;
+
+  /// Indica si el botón muestra un indicador de carga y bloquea pulsaciones.
+  final bool isLoading;
+
+  /// Indica si el botón se expande horizontalmente para ocupar el ancho disponible.
+  final bool isExpanded;
+
+  /// Widget opcional mostrado antes de [label].
+  final Widget? leadingIcon;
+
+  /// Widget opcional mostrado después de [label].
+  final Widget? trailingIcon;
+
+  /// Sobrescrituras locales de estilo combinadas sobre el estilo base resuelto.
+  final StratumButtonStyle? style;
+
+  /// Estrategia personalizada que reemplaza la estrategia por defecto de
+  /// [variant].
+  final ButtonStyleStrategy? styleStrategy;
+
+  /// Etiqueta semántica opcional que reemplaza a [label] en lectores de pantalla.
+  final String? semanticLabel;
+
   /// Crea un botón con la variante [variant] indicada.
   const StratumButton({
     super.key,
@@ -114,43 +151,6 @@ class StratumButton extends StatelessWidget {
     this.styleStrategy,
     this.semanticLabel,
   }) : variant = StratumButtonVariant.destructive;
-
-  /// Texto mostrado dentro del botón.
-  final String label;
-
-  /// Callback ejecutado al presionar el botón.
-  ///
-  /// Cuando es `null`, el botón entra en estado deshabilitado visual e
-  /// interactivamente.
-  final VoidCallback? onPressed;
-
-  /// Variante visual usada cuando no se proporciona [styleStrategy].
-  final StratumButtonVariant variant;
-
-  /// Tamaño que controla el padding, la altura mínima y la tipografía base.
-  final StratumSize size;
-
-  /// Indica si el botón muestra un indicador de carga y bloquea pulsaciones.
-  final bool isLoading;
-
-  /// Indica si el botón se expande horizontalmente para ocupar el ancho disponible.
-  final bool isExpanded;
-
-  /// Widget opcional mostrado antes de [label].
-  final Widget? leadingIcon;
-
-  /// Widget opcional mostrado después de [label].
-  final Widget? trailingIcon;
-
-  /// Sobrescrituras locales de estilo combinadas sobre el estilo base resuelto.
-  final StratumButtonStyle? style;
-
-  /// Estrategia personalizada que reemplaza la estrategia por defecto de
-  /// [variant].
-  final ButtonStyleStrategy? styleStrategy;
-
-  /// Etiqueta semántica opcional que reemplaza a [label] en lectores de pantalla.
-  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {

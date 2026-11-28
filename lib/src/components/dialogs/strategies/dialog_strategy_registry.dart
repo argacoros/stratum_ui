@@ -9,7 +9,7 @@ abstract final class DialogStrategyRegistry {
   static const _center = CenterDialogStrategy();
   static const _cancelable = CancelableDialogStrategy();
 
-  /// Devuelve la [DialogStyleStrategy] por defecto correspondiente a [variant].
+  /// Devuelve un [DialogStyleStrategy] por defecto correspondiente a [variant].
   static DialogStyleStrategy resolve(StratumDialogVariant variant) {
     return switch (variant) {
       StratumDialogVariant.center => _center,
