@@ -267,6 +267,243 @@ lib/
 style local (parámetro) ──(si es null)──► StratumThemeData (global opcional) ──(si es null)──► Estrategia / Defaults
 ```
 
+### Diagrama de clases
+
+```mermaid
+classDiagram
+    %% ===== CORE =====
+    class StratumStyleResolver~TInput, TStyle~ {
+        <<interface>>
+        +resolve(TInput input) TStyle
+    }
+
+    class StratumSize {
+        <<enumeration>>
+        sm
+        md
+        lg
+    }
+
+    class StratumStatus {
+        <<enumeration>>
+        neutral
+        success
+        warning
+        error
+    }
+
+    class StratumTheme {
+        +of(BuildContext context)$ StratumThemeData
+    }
+
+    class StratumThemeData {
+        <<ThemeExtension>>
+        +StratumColors colors
+        +StratumTypography typography
+        +double defaultBorderRadius
+        +copyWith() StratumThemeData
+        +lerp(other, double t) StratumThemeData
+    }
+
+    class StratumColors {
+        +Color primary
+        +Color secondary
+        +Color surface
+        +Color outline
+        +Color destructive
+        +Color success
+        +Color warning
+        +copyWith() StratumColors
+        +lerp(a, b, double t)$ StratumColors
+    }
+
+    class StratumTypography {
+        +TextStyle labelSmall
+        +TextStyle labelMedium
+        +TextStyle labelLarge
+        +TextStyle bodyMedium
+        +TextStyle titleMedium
+        +TextStyle titleLarge
+        +copyWith() StratumTypography
+        +lerp(a, b, double t)$ StratumTypography
+    }
+
+    StratumTheme ..> StratumThemeData : resuelve
+    StratumThemeData *-- StratumColors
+    StratumThemeData *-- StratumTypography
+
+    %% ===== BUTTONS =====
+    class StratumButtonVariant {
+        <<enumeration>>
+        primary
+        secondary
+        outline
+        ghost
+        destructive
+    }
+
+    class ButtonStyleContext {
+        +StratumThemeData theme
+        +StratumSize size
+    }
+
+    class StratumButtonStyle {
+        +Color backgroundColor
+        +Color foregroundColor
+        +Color borderColor
+        +BorderRadiusGeometry borderRadius
+        +EdgeInsetsGeometry padding
+        +TextStyle textStyle
+        +copyWith() StratumButtonStyle
+        +merge(other) StratumButtonStyle
+    }
+
+    class ButtonStyleStrategy {
+        <<interface>>
+        +resolve(ButtonStyleContext input) StratumButtonStyle
+    }
+
+    class BaseButtonStyleStrategy {
+        <<abstract>>
+        +resolve(ButtonStyleContext input) StratumButtonStyle
+        #resolveSurfaceStyle(StratumThemeData theme)* StratumButtonStyle
+    }
+
+    class PrimaryButtonStrategy
+    class SecondaryButtonStrategy
+    class OutlineButtonStrategy
+    class GhostButtonStrategy
+    class DestructiveButtonStrategy
+
+    class ButtonStrategyRegistry {
+        +resolve(StratumButtonVariant variant)$ ButtonStyleStrategy
+    }
+
+    class StratumButton {
+        <<StatelessWidget>>
+        +String label
+        +VoidCallback onPressed
+        +StratumButtonVariant variant
+        +StratumSize size
+        +StratumButtonStyle style
+        +ButtonStyleStrategy styleStrategy
+        +build(BuildContext context) Widget
+    }
+
+    class ButtonContent {
+        <<StatelessWidget>>
+        +build(BuildContext context) Widget
+    }
+
+    StratumStyleResolver <|.. ButtonStyleStrategy
+    ButtonStyleStrategy <|.. BaseButtonStyleStrategy
+    BaseButtonStyleStrategy <|-- PrimaryButtonStrategy
+    BaseButtonStyleStrategy <|-- SecondaryButtonStrategy
+    BaseButtonStyleStrategy <|-- OutlineButtonStrategy
+    BaseButtonStyleStrategy <|-- GhostButtonStrategy
+    BaseButtonStyleStrategy <|-- DestructiveButtonStrategy
+
+    ButtonStyleContext --> StratumThemeData
+    ButtonStyleContext --> StratumSize
+    ButtonStyleStrategy ..> ButtonStyleContext
+    ButtonStyleStrategy ..> StratumButtonStyle
+    ButtonStrategyRegistry ..> StratumButtonVariant
+    ButtonStrategyRegistry ..> ButtonStyleStrategy : retorna
+
+    StratumButton --> StratumButtonVariant
+    StratumButton --> StratumSize
+    StratumButton --> StratumButtonStyle
+    StratumButton --> ButtonStyleStrategy : opcional
+    StratumButton ..> StratumTheme : consulta
+    StratumButton ..> ButtonStrategyRegistry : fallback
+    StratumButton *-- ButtonContent
+
+    %% ===== DIALOGS =====
+    class StratumDialogVariant {
+        <<enumeration>>
+        center
+        cancelable
+    }
+
+    class DialogStyleContext {
+        +StratumThemeData theme
+        +StratumStatus status
+    }
+
+    class StratumDialogStyle {
+        +Color backgroundColor
+        +Color barrierColor
+        +double maxWidth
+        +bool showCloseButton
+        +TextAlign textAlign
+        +bool expandActions
+        +copyWith() StratumDialogStyle
+        +merge(other) StratumDialogStyle
+    }
+
+    class DialogStyleStrategy {
+        <<interface>>
+        +resolve(DialogStyleContext input) StratumDialogStyle
+    }
+
+    class BaseDialogStyleStrategy {
+        <<abstract>>
+        +resolve(DialogStyleContext input) StratumDialogStyle
+        #resolveVariantStyle(StratumThemeData theme)* StratumDialogStyle
+    }
+
+    class CenterDialogStrategy
+    class CancelableDialogStrategy
+
+    class DialogStrategyRegistry {
+        +resolve(StratumDialogVariant variant)$ DialogStyleStrategy
+    }
+
+    class StratumDialog {
+        <<StatelessWidget>>
+        +String title
+        +String description
+        +StratumDialogVariant variant
+        +StratumStatus status
+        +StratumDialogStyle style
+        +DialogStyleStrategy styleStrategy
+        +show(BuildContext context)$ Future
+        +build(BuildContext context) Widget
+    }
+
+    class DialogHeader {
+        <<StatelessWidget>>
+        +build(BuildContext context) Widget
+    }
+
+    class DialogActions {
+        <<StatelessWidget>>
+        +build(BuildContext context) Widget
+    }
+
+    StratumStyleResolver <|.. DialogStyleStrategy
+    DialogStyleStrategy <|.. BaseDialogStyleStrategy
+    BaseDialogStyleStrategy <|-- CenterDialogStrategy
+    BaseDialogStyleStrategy <|-- CancelableDialogStrategy
+
+    DialogStyleContext --> StratumThemeData
+    DialogStyleContext --> StratumStatus
+    DialogStyleStrategy ..> DialogStyleContext
+    DialogStyleStrategy ..> StratumDialogStyle
+    DialogStrategyRegistry ..> StratumDialogVariant
+    DialogStrategyRegistry ..> DialogStyleStrategy : retorna
+
+    StratumDialog --> StratumDialogVariant
+    StratumDialog --> StratumStatus
+    StratumDialog --> StratumDialogStyle
+    StratumDialog --> DialogStyleStrategy : opcional
+    StratumDialog ..> StratumTheme : consulta
+    StratumDialog ..> DialogStrategyRegistry : fallback
+    StratumDialog ..> StratumButton : acciones integradas
+    StratumDialog *-- DialogHeader
+    StratumDialog *-- DialogActions
+```
+
 ### Patrones aplicados
 
 | Patrón | Implementación |

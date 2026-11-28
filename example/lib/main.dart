@@ -130,7 +130,6 @@ class _ButtonShowcasePageState extends State<ButtonShowcasePage> {
             children: [
               StratumButton.primary(
                 label: 'Pequeño',
-                size: StratumSize.sm,
                 onPressed: () => _showMessage('Tamaño sm'),
               ),
               StratumButton.primary(
