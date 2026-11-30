@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stratum_ui/stratum_ui.dart';
 import 'package:stratum_ui_example/main.dart';
@@ -36,5 +37,30 @@ void main() {
 
     expect(find.byType(StratumDialog), findsNothing);
     expect(find.text('Versión publicada correctamente.'), findsOneWidget);
+  });
+
+  testWidgets('navega a la pantalla de campos de texto e interactúa con search',
+      (tester) async {
+    await tester.pumpWidget(const StratumExampleApp());
+
+    await tester.tap(find.text('Campos'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Stratum UI · Campos de texto'), findsOneWidget);
+    expect(find.byType(StratumTextField), findsWidgets);
+
+    final searchField = find.widgetWithText(
+      StratumTextField,
+      'Buscar componentes...',
+    );
+    await tester.enterText(searchField, 'botones');
+    await tester.pump();
+
+    expect(find.text('Buscando: "botones"'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pump();
+
+    expect(find.text('Buscando: "botones"'), findsNothing);
   });
 }

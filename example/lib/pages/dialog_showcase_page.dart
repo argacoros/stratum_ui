@@ -30,6 +30,23 @@ class DialogShowcasePage extends StatefulWidget {
 }
 
 class _DialogShowcasePageState extends State<DialogShowcasePage> {
+  TextEditingController? _controller;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    _controller = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _controller?.dispose();
+    _controller = null;
+    super.dispose();
+  }
+
   void _showMessage(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -107,14 +124,23 @@ class _DialogShowcasePageState extends State<DialogShowcasePage> {
       variant: StratumDialogVariant.cancelable,
       title: 'Renombrar proyecto',
       description: 'Ingresa un nombre único para identificar este proyecto.',
-      content: TextField(
+      content:
+      StratumTextField.outlined(
+        controller: _controller,
+        hintText: 'Dialogo con formulario',
+        onChanged: (value) {
+          print(value);
+        },
+      )
+      /*TextField(
         controller: controller,
         autofocus: true,
         decoration: const InputDecoration(
           labelText: 'Nombre del proyecto',
           border: OutlineInputBorder(),
         ),
-      ),
+      )*/
+    ,
       secondaryActionLabel: 'Cancelar',
       onSecondaryAction: () => Navigator.of(context).pop(),
       primaryActionLabel: 'Guardar',

@@ -30,11 +30,21 @@ export 'src/core/core.dart'
         StratumTypography;
 export 'src/components/dialogs/dialogs.dart'
     show
-    BaseDialogStyleStrategy,
-    CancelableDialogStrategy,
-    CenterDialogStrategy,
-    DialogStyleContext,
-    DialogStyleStrategy,
-    StratumDialog,
-    StratumDialogStyle,
-    StratumDialogVariant;
+        BaseDialogStyleStrategy,
+        CancelableDialogStrategy,
+        CenterDialogStrategy,
+        DialogStyleContext,
+        DialogStyleStrategy,
+        StratumDialog,
+        StratumDialogStyle,
+        StratumDialogVariant;
+export 'src/components/text_fields/text_fields.dart'
+    show
+        BaseTextFieldStyleStrategy,
+        OutlinedTextFieldStrategy,
+        SearchTextFieldStrategy,
+        StratumTextField,
+        StratumTextFieldStyle,
+        StratumTextFieldVariant,
+        TextFieldStyleContext,
+        TextFieldStyleStrategy;

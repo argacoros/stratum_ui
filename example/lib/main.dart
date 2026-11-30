@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'pages/button_showcase_page.dart';
 import 'pages/dialog_showcase_page.dart';
+import 'pages/text_field_showcase_page.dart';
 
 void main() {
   runApp(const StratumExampleApp());
@@ -67,11 +68,13 @@ class _StratumShowcaseShellState extends State<StratumShowcaseShell> {
   static const _titles = [
     'Stratum UI · Botones',
     'Stratum UI · Diálogos',
+    'Stratum UI · Campos de texto',
   ];
 
   static const _pages = [
     ButtonShowcasePage(),
     DialogShowcasePage(),
+    TextFieldShowcasePage(),
   ];
 
   @override
@@ -105,6 +108,11 @@ class _StratumShowcaseShellState extends State<StratumShowcaseShell> {
             icon: Icon(Icons.chat_bubble_outline),
             selectedIcon: Icon(Icons.chat_bubble),
             label: 'Diálogos',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.text_fields_outlined),
+            selectedIcon: Icon(Icons.text_fields),
+            label: 'Campos',
           ),
         ],
       ),
