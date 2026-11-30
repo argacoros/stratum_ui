@@ -31,14 +31,25 @@ class DialogActions extends StatelessWidget {
       );
     }
 
-    return Row(
-      mainAxisAlignment: alignment,
-      children: [
-        for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) SizedBox(width: spacing),
-          actions[i],
-        ],
-      ],
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: _toWrapAlignment(alignment),
+        spacing: spacing,
+        runSpacing: spacing,
+        children: actions,
+      ),
     );
+  }
+
+  WrapAlignment _toWrapAlignment(MainAxisAlignment alignment) {
+    return switch (alignment) {
+      MainAxisAlignment.start => WrapAlignment.start,
+      MainAxisAlignment.end => WrapAlignment.end,
+      MainAxisAlignment.center => WrapAlignment.center,
+      MainAxisAlignment.spaceBetween => WrapAlignment.spaceBetween,
+      MainAxisAlignment.spaceAround => WrapAlignment.spaceAround,
+      MainAxisAlignment.spaceEvenly => WrapAlignment.spaceEvenly,
+    };
   }
 }

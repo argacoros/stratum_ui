@@ -15,4 +15,26 @@ void main() {
 
     expect(find.text('Botón primario presionado'), findsOneWidget);
   });
+
+  testWidgets('navega a la pantalla de diálogos y muestra StratumDialog',
+      (tester) async {
+    await tester.pumpWidget(const StratumExampleApp());
+
+    await tester.tap(find.text('Diálogos'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Stratum UI · Diálogos'), findsOneWidget);
+
+    await tester.tap(find.text('Diálogo centrado'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(StratumDialog), findsOneWidget);
+    expect(find.text('Publicar nueva versión'), findsOneWidget);
+
+    await tester.tap(find.text('Publicar'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(StratumDialog), findsNothing);
+    expect(find.text('Versión publicada correctamente.'), findsOneWidget);
+  });
 }
